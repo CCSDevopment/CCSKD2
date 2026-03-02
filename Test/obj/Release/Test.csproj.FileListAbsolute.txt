@@ -1,0 +1,10 @@
+D:\projects\ccs\trunk\ccskd\Test\bin\Release\Test.dll
+D:\projects\ccs\trunk\ccskd\Test\bin\Release\Test.pdb
+D:\projects\ccs\trunk\ccskd\Test\bin\Release\ccslib.dll
+D:\projects\ccs\trunk\ccskd\Test\bin\Release\CodeBetter.Json.CF.dll
+D:\projects\ccs\trunk\ccskd\Test\bin\Release\log4net.dll
+D:\projects\ccs\trunk\ccskd\Test\bin\Release\CodeBetter.Json.CF.pdb
+D:\projects\ccs\trunk\ccskd\Test\bin\Release\ccslib.pdb
+D:\projects\ccs\trunk\ccskd\Test\obj\Release\ResolveAssemblyReference.cache
+D:\projects\ccs\trunk\ccskd\Test\obj\Release\Test.dll
+D:\projects\ccs\trunk\ccskd\Test\obj\Release\Test.pdb

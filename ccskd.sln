@@ -1,0 +1,90 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ccskd", "ccskd\ccskd.csproj", "{8921F813-E130-43DA-AA3D-2E286B393CF0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "kdlib", "kdlib\kdlib.csproj", "{ED3195B1-1D66-440C-AE93-AEAD25766C84}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ccslib", "ccslib\ccslib.csproj", "{E935CF39-5541-4C0D-9AD3-F39DB79D9C34}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodeBetter.Json.CF", "CodeBetter.JsonCF_v0.2_Source\CodeBetter.Json.CF\CodeBetter.Json.CF.csproj", "{8FA552DE-9A01-49D5-B58B-6104269E80E8}"
+EndProject
+Project("{B900F1C2-3D47-4FEC-85B3-04AAF18C3634}") = "ccskd-cab", "ccskd-cab\ccskd-cab.vddproj", "{1E0CFCD2-4569-4F62-B12C-6652D0398919}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test", "Test\Test.csproj", "{2D744DBE-5441-4365-865D-D025E2696CB7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{2A0AF119-5586-472B-85EE-E6490D4F656A}"
+	ProjectSection(SolutionItems) = preProject
+		ccskd.vsmdi = ccskd.vsmdi
+		ccskd1.vsmdi = ccskd1.vsmdi
+		ccskd2.vsmdi = ccskd2.vsmdi
+		ccskd3.vsmdi = ccskd3.vsmdi
+		LocalTestRun.testrunconfig = LocalTestRun.testrunconfig
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(TestCaseManagementSettings) = postSolution
+		CategoryFile = ccskd3.vsmdi
+	EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+		wce debug|Any CPU = wce debug|Any CPU
+		wce release|Any CPU = wce release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8921F813-E130-43DA-AA3D-2E286B393CF0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8921F813-E130-43DA-AA3D-2E286B393CF0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8921F813-E130-43DA-AA3D-2E286B393CF0}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{8921F813-E130-43DA-AA3D-2E286B393CF0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8921F813-E130-43DA-AA3D-2E286B393CF0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8921F813-E130-43DA-AA3D-2E286B393CF0}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{8921F813-E130-43DA-AA3D-2E286B393CF0}.wce debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8921F813-E130-43DA-AA3D-2E286B393CF0}.wce debug|Any CPU.Build.0 = Debug|Any CPU
+		{8921F813-E130-43DA-AA3D-2E286B393CF0}.wce debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{8921F813-E130-43DA-AA3D-2E286B393CF0}.wce release|Any CPU.ActiveCfg = Release|Any CPU
+		{8921F813-E130-43DA-AA3D-2E286B393CF0}.wce release|Any CPU.Build.0 = Release|Any CPU
+		{8921F813-E130-43DA-AA3D-2E286B393CF0}.wce release|Any CPU.Deploy.0 = Release|Any CPU
+		{ED3195B1-1D66-440C-AE93-AEAD25766C84}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED3195B1-1D66-440C-AE93-AEAD25766C84}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED3195B1-1D66-440C-AE93-AEAD25766C84}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED3195B1-1D66-440C-AE93-AEAD25766C84}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ED3195B1-1D66-440C-AE93-AEAD25766C84}.wce debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED3195B1-1D66-440C-AE93-AEAD25766C84}.wce debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED3195B1-1D66-440C-AE93-AEAD25766C84}.wce release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED3195B1-1D66-440C-AE93-AEAD25766C84}.wce release|Any CPU.Build.0 = Release|Any CPU
+		{E935CF39-5541-4C0D-9AD3-F39DB79D9C34}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E935CF39-5541-4C0D-9AD3-F39DB79D9C34}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E935CF39-5541-4C0D-9AD3-F39DB79D9C34}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E935CF39-5541-4C0D-9AD3-F39DB79D9C34}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E935CF39-5541-4C0D-9AD3-F39DB79D9C34}.wce debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E935CF39-5541-4C0D-9AD3-F39DB79D9C34}.wce debug|Any CPU.Build.0 = Debug|Any CPU
+		{E935CF39-5541-4C0D-9AD3-F39DB79D9C34}.wce release|Any CPU.ActiveCfg = Release|Any CPU
+		{E935CF39-5541-4C0D-9AD3-F39DB79D9C34}.wce release|Any CPU.Build.0 = Release|Any CPU
+		{8FA552DE-9A01-49D5-B58B-6104269E80E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8FA552DE-9A01-49D5-B58B-6104269E80E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8FA552DE-9A01-49D5-B58B-6104269E80E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8FA552DE-9A01-49D5-B58B-6104269E80E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8FA552DE-9A01-49D5-B58B-6104269E80E8}.wce debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8FA552DE-9A01-49D5-B58B-6104269E80E8}.wce debug|Any CPU.Build.0 = Debug|Any CPU
+		{8FA552DE-9A01-49D5-B58B-6104269E80E8}.wce release|Any CPU.ActiveCfg = Release|Any CPU
+		{8FA552DE-9A01-49D5-B58B-6104269E80E8}.wce release|Any CPU.Build.0 = Release|Any CPU
+		{1E0CFCD2-4569-4F62-B12C-6652D0398919}.Debug|Any CPU.ActiveCfg = Debug
+		{1E0CFCD2-4569-4F62-B12C-6652D0398919}.Release|Any CPU.ActiveCfg = Release
+		{1E0CFCD2-4569-4F62-B12C-6652D0398919}.Release|Any CPU.Build.0 = Release
+		{1E0CFCD2-4569-4F62-B12C-6652D0398919}.wce debug|Any CPU.ActiveCfg = Debug
+		{1E0CFCD2-4569-4F62-B12C-6652D0398919}.wce release|Any CPU.ActiveCfg = Release
+		{1E0CFCD2-4569-4F62-B12C-6652D0398919}.wce release|Any CPU.Build.0 = Release
+		{2D744DBE-5441-4365-865D-D025E2696CB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D744DBE-5441-4365-865D-D025E2696CB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2D744DBE-5441-4365-865D-D025E2696CB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2D744DBE-5441-4365-865D-D025E2696CB7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2D744DBE-5441-4365-865D-D025E2696CB7}.wce debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D744DBE-5441-4365-865D-D025E2696CB7}.wce debug|Any CPU.Build.0 = Debug|Any CPU
+		{2D744DBE-5441-4365-865D-D025E2696CB7}.wce release|Any CPU.ActiveCfg = Release|Any CPU
+		{2D744DBE-5441-4365-865D-D025E2696CB7}.wce release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

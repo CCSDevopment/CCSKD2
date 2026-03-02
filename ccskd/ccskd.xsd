@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2006 sp1 U (http://www.altova.com) by gambetto (EMBRACE) -->
+<xs:schema xmlns:ccs="http://www.tmsitalia.it/xsd/ccs" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:efc="http://www.emate.it/xsd/efc" targetNamespace="http://www.tmsitalia.it/xsd/ccs" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://www.emate.it/xsd/efc" schemaLocation="..\..\..\..\efc\efc.xsd"/>
+	<xs:element name="ccs" block="extension">
+		<xs:annotation>
+			<xs:documentation>ccs root element</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element ref="efc:efc"/>
+				<xs:element name="FuncKeys" type="efc:FuncKey" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+			<xs:attribute name="exitCode" type="xs:string" use="required">
+				<xs:annotation>
+					<xs:documentation>Maintenance exit code</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="rebootCode" type="xs:string" use="required">
+				<xs:annotation>
+					<xs:documentation>Maintenance reboot code</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="faultCode" type="xs:string" use="required">
+				<xs:annotation>
+					<xs:documentation>Maintenance fault code</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="url" type="xs:string" use="required">
+				<xs:annotation>
+					<xs:documentation>CCS web service url</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="auth" type="xs:string" use="required">
+				<xs:annotation>
+					<xs:documentation>CCS web service header authorization secret</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="proxyUrl" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>CCS proxy url</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="proxyUser" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>CCS proxy user</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="proxyPwd" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>CCS proxy password</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="pollingTimeout" type="xs:nonNegativeInteger">
+				<xs:annotation>
+					<xs:documentation>CCS web service polling timeout seconds (default 60)</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="pingTimeout" type="xs:nonNegativeInteger">
+				<xs:annotation>
+					<xs:documentation>CCS web service ping timeout seconds (default 0=disabled)</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="syncTimePollingCycle" type="xs:nonNegativeInteger">
+				<xs:annotation>
+					<xs:documentation>CCS web service system time. Query every pollingCycle cycle (default 15)</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="alertOfflineThreshold" type="xs:nonNegativeInteger">
+				<xs:annotation>
+					<xs:documentation>Alert system when offline after threshold minutes</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="rebootOfflineThreshold" type="xs:nonNegativeInteger">
+				<xs:annotation>
+					<xs:documentation>Reboot system when offline after threshold minutes</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="safetyIfobSeconds" type="xs:byte">
+				<xs:annotation>
+					<xs:documentation>KD get/put ifob seconds (default 25)</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="safetyDoorSeconds" type="xs:byte">
+				<xs:annotation>
+					<xs:documentation>KD close door seconds (default 10)</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="safetyDoorSoundSeconds" type="xs:nonNegativeInteger">
+				<xs:annotation>
+					<xs:documentation>KD play sound seconds leaving door open (default 0=infinite)</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+			<xs:attribute name="safetyDoorNotifySeconds" type="xs:nonNegativeInteger">
+				<xs:annotation>
+					<xs:documentation>KD CCS notify seconds leaving door open (default 0=disabled)</xs:documentation>
+				</xs:annotation>
+			</xs:attribute>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

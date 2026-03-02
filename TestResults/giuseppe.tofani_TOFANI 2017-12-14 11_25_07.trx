@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<TestRun id="4cad6a18-1a79-4ff8-b0e4-3b616d51cf2b" name="giuseppe.tofani@TOFANI 2017-12-14 11:25:07" runUser="TOFANI\giuseppe.tofani" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2006">
+  <TestRunConfiguration name="Local Test Run" id="7f8e8870-fcad-4f79-aed1-052af30ab3a3">
+    <Description>This is a default test run configuration for a local test run.</Description>
+    <Deployment runDeploymentRoot="D:\projects\ccs\trunk\ccskd\TestResults\giuseppe.tofani_TOFANI 2017-12-14 11_25_07">
+      <DeploymentItem filename="D:\projects\ccs\trunk\ccskd\ccslib\bin\Release\ccslib.dll" />
+    </Deployment>
+    <TestTypeSpecific />
+  </TestRunConfiguration>
+  <ResultSummary outcome="Failed">
+    <Counters total="2" executed="2" passed="1" error="0" failed="1" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+  <Times creation="2017-12-14T11:25:07.8021433+01:00" queuing="2017-12-14T11:25:10.5680471+01:00" start="2017-12-14T11:25:10.8805558+01:00" finish="2017-12-14T11:25:24.3195023+01:00" />
+  <TestDefinitions>
+    <UnitTest name="TestServerTime" storage="d:\projects\ccs\trunk\ccskd\test\bin\release\test.dll" id="fcbe6ef6-26e6-be98-ee84-f1b92aa47fac">
+      <Css projectStructure="" iteration="" />
+      <Owners>
+        <Owner name="" />
+      </Owners>
+      <Execution id="631babec-ac01-4ecd-9f79-2cbbf19d2fc2" />
+      <TestMethod codeBase="D:\projects\ccs\trunk\ccskd\Test\bin\Release\Test.dll" adapterTypeName="Microsoft.VisualStudio.TestTools.TestTypes.Unit.UnitTestAdapter, Microsoft.VisualStudio.QualityTools.Tips.UnitTest.Adapter, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" className="Test.ccslibTest, Test" name="TestServerTime" />
+    </UnitTest>
+    <UnitTest name="TestPing" storage="d:\projects\ccs\trunk\ccskd\test\bin\release\test.dll" id="11df65cf-902f-72fe-690d-a5ce9402cd41">
+      <Css projectStructure="" iteration="" />
+      <Owners>
+        <Owner name="" />
+      </Owners>
+      <Execution id="518ee2d9-98fb-4eb6-9e81-e047381dd53e" />
+      <TestMethod codeBase="D:\projects\ccs\trunk\ccskd\Test\bin\Release\Test.dll" adapterTypeName="Microsoft.VisualStudio.TestTools.TestTypes.Unit.UnitTestAdapter, Microsoft.VisualStudio.QualityTools.Tips.UnitTest.Adapter, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" className="Test.ccslibTest, Test" name="TestPing" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <TestEntries>
+    <TestEntry testId="fcbe6ef6-26e6-be98-ee84-f1b92aa47fac" executionId="631babec-ac01-4ecd-9f79-2cbbf19d2fc2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11df65cf-902f-72fe-690d-a5ce9402cd41" executionId="518ee2d9-98fb-4eb6-9e81-e047381dd53e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <Results>
+    <UnitTestResult executionId="631babec-ac01-4ecd-9f79-2cbbf19d2fc2" testId="fcbe6ef6-26e6-be98-ee84-f1b92aa47fac" testName="TestServerTime" computerName="TOFANI" duration="00:00:06.6975534" startTime="2017-12-14T11:25:10.9586641+01:00" endTime="2017-12-14T11:25:17.8806584+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d">
+      <Output>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="518ee2d9-98fb-4eb6-9e81-e047381dd53e" testId="11df65cf-902f-72fe-690d-a5ce9402cd41" testName="TestPing" computerName="TOFANI" duration="00:00:06.3454356" startTime="2017-12-14T11:25:17.8962630+01:00" endTime="2017-12-14T11:25:24.2413763+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d">
+      <Output>
+        <ErrorInfo>
+          <Message>Test method Test.ccslibTest.TestPing threw exception:  System.Net.WebException: Connessione sottostante chiusa: Errore imprevisto durante un'operazione di invio.. ---&gt;  System.IO.IOException: Autenticazione non riuscita. La parte remota ha chiuso il flusso di trasporto..</Message>
+          <StackTrace>    in System.Net.Security.SslState.StartReadFrame(Byte[] buffer, Int32 readBytes, AsyncProtocolRequest asyncRequest)
+   in System.Net.Security.SslState.StartReceiveBlob(Byte[] buffer, AsyncProtocolRequest asyncRequest)
+   in System.Net.Security.SslState.CheckCompletionBeforeNextReceive(ProtocolToken message, AsyncProtocolRequest asyncRequest)
+   in System.Net.Security.SslState.StartSendBlob(Byte[] incoming, Int32 count, AsyncProtocolRequest asyncRequest)
+   in System.Net.Security.SslState.ForceAuthentication(Boolean receiveFirst, Byte[] buffer, AsyncProtocolRequest asyncRequest)
+   in System.Net.Security.SslState.ProcessAuthentication(LazyAsyncResult lazyResult)
+   in System.Net.TlsStream.CallProcessAuthentication(Object state)
+   in System.Threading.ExecutionContext.Run(ExecutionContext executionContext, ContextCallback callback, Object state)
+   in System.Net.TlsStream.ProcessAuthentication(LazyAsyncResult result)
+   in System.Net.TlsStream.Write(Byte[] buffer, Int32 offset, Int32 size)
+   in System.Net.PooledStream.Write(Byte[] buffer, Int32 offset, Int32 size)
+   in System.Net.ConnectStream.WriteHeaders(Boolean async)
+ --- End of inner exception stack trace ---
+    in System.Net.HttpWebRequest.GetResponse()
+   in tmsitalia.ccs.webcall.WsService.Ping(String url, String auth) in D:\projects\ccs\trunk\ccskd\ccslib\service\WsService.cs:riga 279
+   in tmsitalia.ccs.webcall.CCSInterface.Ping() in D:\projects\ccs\trunk\ccskd\ccslib\CCSInterface.cs:riga 155
+   in Test.ccslibTest.TestPing() in D:\projects\ccs\trunk\ccskd\Test\ccslibTest.cs:riga 95
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+</TestRun>

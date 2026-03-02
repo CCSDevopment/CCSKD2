@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- edited with XMLSpy v2006 sp1 U (http://www.altova.com) by gambetto (EMBRACE) -->
+<ccs exitCode="73423" xmlns="http://www.tmsitalia.it/xsd/ccs" xmlns:efc="http://www.emate.it/xsd/efc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.tmsitalia.it/xsd/ccs
+ccskd.xsd" url="https://rai-test.corporatecarsharing.biz/" auth="dGVuZm9yY2UuaXRAVEYuY29tfGRlbW9pdGFseTEyMTY4" safetyDoorSoundSeconds="10" safetyDoorNotifySeconds="10" pollingTimeout="300" pingTimeout="30" syncTimePollingCycle="12">
+	<efc:efc strict="false" stat="false" logParams="false" OnError="RESTART">
+		<efc:Info client="RAI" description="Corporate Car Sharing" displayName="CCS RAI" culture="it-IT"/>
+		<efc:Upgrade enabled="true" startAt="02:00" startWithinMinutes="120">
+			<efc:folder root="MyApplication" folder="upgrade"/>
+			<efc:service url="http://www.ccsitalia.it/ccsservices/kdmaintenance.asmx" timeout="20000"/>
+		</efc:Upgrade>
+		<efc:DbRepl enable="false">
+			<efc:folder root="StorageCard" folder="dbrepl" rootAppName="true"/>
+			<efc:table>BOOKING</efc:table>
+		</efc:DbRepl>
+		<efc:Settings hookMappedKeys="false">
+			<efc:DocumentRoot root="MyDocuments"/>
+		</efc:Settings>
+		<efc:Styles currentStyle="default">
+			<efc:Style name="default" formBackColor="#FFFFFF" inputPanelBackColor="#ECE9D8" displayPanelBackColor="#F5F5F5"/>
+			<efc:Style name="prof" formBackColor="#318ED6" inputPanelBackColor="#ECE9D8" displayPanelBackColor="#FFFFB9">
+				<efc:NotifyStyle foreColor="#FFFFFF" backColor="#004080">
+					<efc:font name="Arial" size="9" style="Bold"/>
+				</efc:NotifyStyle>
+			</efc:Style>
+		</efc:Styles>
+		<efc:Menus/>
+		<efc:Model>
+			<efc:CommandHandler name="Main" class="tmsitalia.ccskd.Model.Main" singleton="true" lazy="false" description="Avvia engine e form principale">
+				<efc:CommandProperty name="menuName"/>
+			</efc:CommandHandler>
+		</efc:Model>
+		<efc:Controller entryPoint="crMain">
+			<efc:CommandRequest name="crMain">
+				<efc:Command commandHandler="Main">
+					<efc:Property name="menuName">
+						<efc:value>mnuMain</efc:value>
+					</efc:Property>
+				</efc:Command>
+			</efc:CommandRequest>
+		</efc:Controller>
+		<efc:Sounds folder="sounds">
+			<efc:Sound filename="keybeep.wav" name="keybeep"/>
+			<efc:Sound filename="opendoor.wav" name="opendoor"/>
+		</efc:Sounds>
+	</efc:efc>
+	<FuncKeys key="F8" func="Down" enabled="false"/>
+	<FuncKeys key="F10" func="Help"/>
+</ccs>

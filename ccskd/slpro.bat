@@ -1,0 +1,1 @@
+slcmd -sharedKey slsk:ccskd:{3C413903-5DB8-4888-9756-1E43F6414DFF} -encrypt ccskd.xml ccskd.pro

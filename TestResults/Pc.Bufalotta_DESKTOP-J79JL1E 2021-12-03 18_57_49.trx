@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<TestRun id="0dd2dfcd-6711-4700-a586-afbfa45e42f8" name="Pc.Bufalotta@DESKTOP-J79JL1E 2021-12-03 18:57:49" runUser="DESKTOP-J79JL1E\Pc.Bufalotta" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2006">
+  <TestRunConfiguration name="Local Test Run" id="7f8e8870-fcad-4f79-aed1-052af30ab3a3">
+    <Description>This is a default test run configuration for a local test run.</Description>
+    <Deployment runDeploymentRoot="C:\Project\ccskd-LettoreBadge-3.5\TestResults\Pc.Bufalotta_DESKTOP-J79JL1E 2021-12-03 18_57_49">
+      <DeploymentItem filename="C:\Project\ccskd-LettoreBadge-3.5\ccslib\bin\Debug\ccslib.dll" />
+    </Deployment>
+    <TestTypeSpecific />
+  </TestRunConfiguration>
+  <ResultSummary outcome="Error">
+    <Counters total="2" executed="1" error="0" failed="0" timeout="0" aborted="1" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="1" disconnected="0" warning="0" passed="0" completed="0" inProgress="0" pending="0" />
+    <RunInfos>
+      <RunInfo computerName="DESKTOP-J79JL1E" outcome="Error" timestamp="2021-12-03T18:58:42.5779118+01:00">
+        <Text>Test host process exited unexpectedly.</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+  <Times creation="2021-12-03T18:57:49.8676620+01:00" queuing="2021-12-03T18:57:51.7545530+01:00" start="2021-12-03T18:57:52.2472619+01:00" finish="2021-12-03T18:58:42.5779118+01:00" />
+  <TestDefinitions>
+    <UnitTest name="TestServerTime" storage="c:\project\ccskd-lettorebadge-3.5\test\bin\debug\test.dll" id="fcbe6ef6-26e6-be98-ee84-f1b92aa47fac">
+      <Css projectStructure="" iteration="" />
+      <Owners>
+        <Owner name="" />
+      </Owners>
+      <Execution id="46a17fba-596f-4c78-b365-22499599cd82" />
+      <TestMethod codeBase="C:\Project\ccskd-LettoreBadge-3.5\Test\bin\Debug\Test.dll" adapterTypeName="Microsoft.VisualStudio.TestTools.TestTypes.Unit.UnitTestAdapter, Microsoft.VisualStudio.QualityTools.Tips.UnitTest.Adapter, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" className="Test.ccslibTest, Test" name="TestServerTime" />
+    </UnitTest>
+    <UnitTest name="TestPing" storage="c:\project\ccskd-lettorebadge-3.5\test\bin\debug\test.dll" id="11df65cf-902f-72fe-690d-a5ce9402cd41">
+      <Css projectStructure="" iteration="" />
+      <Owners>
+        <Owner name="" />
+      </Owners>
+      <Execution id="954bb9ac-57ec-42d4-8604-fcb8c38c4d8a" />
+      <TestMethod codeBase="C:\Project\ccskd-LettoreBadge-3.5\Test\bin\Debug\Test.dll" adapterTypeName="Microsoft.VisualStudio.TestTools.TestTypes.Unit.UnitTestAdapter, Microsoft.VisualStudio.QualityTools.Tips.UnitTest.Adapter, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" className="Test.ccslibTest, Test" name="TestPing" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <TestEntries>
+    <TestEntry testId="fcbe6ef6-26e6-be98-ee84-f1b92aa47fac" executionId="e5625c6e-c7b3-4f0a-a33b-7d2390bd2d9f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11df65cf-902f-72fe-690d-a5ce9402cd41" executionId="8cf9faf3-d70a-4e9c-b34c-bcab5b92f033" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <Results>
+    <UnitTestResult executionId="e5625c6e-c7b3-4f0a-a33b-7d2390bd2d9f" testId="fcbe6ef6-26e6-be98-ee84-f1b92aa47fac" testName="TestServerTime" computerName="DESKTOP-J79JL1E" duration="00:00:50.2200408" startTime="2021-12-03T18:57:52.3578710+01:00" endTime="2021-12-03T18:58:42.5779118+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Aborted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d">
+    </UnitTestResult>
+    <UnitTestResult executionId="8cf9faf3-d70a-4e9c-b34c-bcab5b92f033" testId="11df65cf-902f-72fe-690d-a5ce9402cd41" testName="TestPing" computerName="DESKTOP-J79JL1E" duration="00:00:00" startTime="0001-01-01T01:00:00.0000000+01:00" endTime="0001-01-01T01:00:00.0000000+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d">
+    </UnitTestResult>
+  </Results>
+</TestRun>

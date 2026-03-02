@@ -1,0 +1,842 @@
+﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{8921F813-E130-43DA-AA3D-2E286B393CF0}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>tmsitalia.ccskd</RootNamespace>
+    <AssemblyName>ccskd</AssemblyName>
+    <ProjectTypeGuids>{4D628B5B-2FBC-4AA6-8C16-197242AEB884};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <PlatformFamilyName>WindowsCE</PlatformFamilyName>
+    <PlatformID>E2BECB1F-8C8C-41ba-B736-9BE7D946A398</PlatformID>
+    <OSVersion>5.0</OSVersion>
+    <DeployDirSuffix>FlashDisk\ccskd</DeployDirSuffix>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <NativePlatformName>Windows CE</NativePlatformName>
+    <FormFactorID>
+    </FormFactorID>
+    <DeployDirPrefix>\</DeployDirPrefix>
+    <ApplicationIcon>ccs.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE;$(PlatformFamilyName)</DefineConstants>
+    <NoStdLib>true</NoStdLib>
+    <NoConfig>true</NoConfig>
+    <ErrorReport>prompt</ErrorReport>
+    <FileAlignment>512</FileAlignment>
+    <WarningLevel>4</WarningLevel>
+    <GenerateSerializationAssemblies>Off</GenerateSerializationAssemblies>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>WindowsCE</DefineConstants>
+    <NoStdLib>true</NoStdLib>
+    <NoConfig>true</NoConfig>
+    <ErrorReport>prompt</ErrorReport>
+    <FileAlignment>512</FileAlignment>
+    <WarningLevel>4</WarningLevel>
+    <GenerateSerializationAssemblies>Off</GenerateSerializationAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="efc, Version=1.0.6557.27093, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>lib\efc.dll</HintPath>
+    </Reference>
+    <Reference Include="Ionic.Zip.CF, Version=1.9.1.8, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>lib\Ionic.Zip.CF.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=1.2.13.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>lib\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="mscorlib, Version=3.5.0.0, Culture=neutral, PublicKeyToken=969db8053d3322ac, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Program Files (x86)\Microsoft.NET\SDK\CompactFramework\v3.5\WindowsCE\mscorlib.dll</HintPath>
+    </Reference>
+    <Reference Include="System, Version=3.5.0.0, Culture=neutral, PublicKeyToken=969db8053d3322ac, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\Program Files (x86)\Microsoft.NET\SDK\CompactFramework\v3.5\WindowsCE\System.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Aliases>global, ms</Aliases>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Core, Version=3.5.0.0, Culture=neutral, PublicKeyToken=969db8053d3322ac, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Program Files (x86)\Microsoft.NET\SDK\CompactFramework\v3.5\WindowsCE\System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data, Version=3.5.0.0, Culture=neutral, PublicKeyToken=969db8053d3322ac, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Program Files (x86)\Microsoft.NET\SDK\CompactFramework\v3.5\WindowsCE\System.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions, Version=3.5.0.0, Culture=neutral, PublicKeyToken=969db8053d3322ac, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Program Files (x86)\Microsoft.NET\SDK\CompactFramework\v3.5\WindowsCE\System.Data.DataSetExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.SqlServerCe, Version=3.5.1.0, Culture=neutral, PublicKeyToken=3be235df1c8d2ad3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>lib\System.Data.SqlServerCe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing, Version=3.5.0.0, Culture=neutral, PublicKeyToken=969db8053d3322ac, processorArchitecture=MSIL">
+      <HintPath>..\..\..\..\Program Files (x86)\Microsoft.NET\SDK\CompactFramework\v3.5\WindowsCE\System.Drawing.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System.Web.Services, Version=3.5.0.0, Culture=neutral, PublicKeyToken=969db8053d3322ac, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Program Files (x86)\Microsoft.NET\SDK\CompactFramework\v3.5\WindowsCE\System.Web.Services.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms, Version=3.5.0.0, Culture=neutral, PublicKeyToken=969db8053d3322ac, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Program Files (x86)\Microsoft.NET\SDK\CompactFramework\v3.5\WindowsCE\System.Windows.Forms.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml, Version=3.5.0.0, Culture=neutral, PublicKeyToken=969db8053d3322ac, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Program Files (x86)\Microsoft.NET\SDK\CompactFramework\v3.5\WindowsCE\System.Xml.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AppContext.cs" />
+    <Compile Include="AppForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AppForm.Designer.cs">
+      <DependentUpon>AppForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="App.cs" />
+    <Compile Include="BusinessLayer\Engine.cs" />
+    <Compile Include="ComponentResourceManager.cs" />
+    <Compile Include="DataLayer\BookingTable.cs" />
+    <Compile Include="DataLayer\BookingDAO.cs" />
+    <Compile Include="DataLayer\CarDAO.cs" />
+    <Compile Include="DataLayer\CarTable.cs" />
+    <Compile Include="DataLayer\EventDAO.cs" />
+    <Compile Include="DataLayer\EventTable.cs" />
+    <Compile Include="DataLayer\TSI.cs" />
+    <Compile Include="Model\Main.cs" />
+    <Compile Include="PM.cs" />
+    <Compile Include="PresentationLayer\PNR\PnrPasswordDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PNR\PnrPasswordDetail.Designer.cs">
+      <DependentUpon>PnrPasswordDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\UpgradeBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\UpgradeBody.Designer.cs">
+      <DependentUpon>UpgradeBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\Footer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\Footer.Designer.cs">
+      <DependentUpon>Footer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\AbortGetBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\AbortGetBody.Designer.cs">
+      <DependentUpon>AbortGetBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\CommitGetBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\CommitGetBody.Designer.cs">
+      <DependentUpon>CommitGetBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\SummaryBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\SummaryBody.Designer.cs">
+      <DependentUpon>SummaryBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\SummaryDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\SummaryDetail.Designer.cs">
+      <DependentUpon>SummaryDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\SummaryList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\SummaryList.Designer.cs">
+      <DependentUpon>SummaryList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\TooLateBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\TooLateBody.Designer.cs">
+      <DependentUpon>TooLateBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\TooSoonBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\TooSoonBody.Designer.cs">
+      <DependentUpon>TooSoonBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PNR\PnrFiredDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PNR\PnrFiredDetail.Designer.cs">
+      <DependentUpon>PnrFiredDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\AbortPutBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\AbortPutBody.Designer.cs">
+      <DependentUpon>AbortPutBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\PutinKeyBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\PutinKeyBody.Designer.cs">
+      <DependentUpon>PutinKeyBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\PuttingKeyBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\PuttingKeyBody.Designer.cs">
+      <DependentUpon>PuttingKeyBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\WaitingBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\WaitingBody.Designer.cs">
+      <DependentUpon>WaitingBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\KeyNotFoundBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\KeyNotFoundBody.Designer.cs">
+      <DependentUpon>KeyNotFoundBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\DoorUnclosedBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\DoorUnclosedBody.Designer.cs">
+      <DependentUpon>DoorUnclosedBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\GotKeyBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\GotKeyBody.Designer.cs">
+      <DependentUpon>GotKeyBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\GettingKeyBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\GET\GettingKeyBody.Designer.cs">
+      <DependentUpon>GettingKeyBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\Header.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\Header.Designer.cs">
+      <DependentUpon>Header.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\HomeBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\HomeBody.Designer.cs">
+      <DependentUpon>HomeBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\Keyboard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\Keyboard.Designer.cs">
+      <DependentUpon>Keyboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PNR\PnrBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PNR\PnrBody.Designer.cs">
+      <DependentUpon>PnrBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PNR\PnrEnterDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PNR\PnrEnterDetail.Designer.cs">
+      <DependentUpon>PnrEnterDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PNR\PnrFailedDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PNR\PnrFailedDetail.Designer.cs">
+      <DependentUpon>PnrFailedDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\CleannessBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\CleannessBody.Designer.cs">
+      <DependentUpon>CleannessBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\CleannessDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\CleannessDetail.Designer.cs">
+      <DependentUpon>CleannessDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\CleannessOption.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\CleannessOption.Designer.cs">
+      <DependentUpon>CleannessOption.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\FuelBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\FuelBody.Designer.cs">
+      <DependentUpon>FuelBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\FuelDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\FuelDetail.Designer.cs">
+      <DependentUpon>FuelDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\FuelOption.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\FuelOption.Designer.cs">
+      <DependentUpon>FuelOption.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\InvalidKeyBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\InvalidKeyBody.Designer.cs">
+      <DependentUpon>InvalidKeyBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\KmBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\KmBody.Designer.cs">
+      <DependentUpon>KmBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\KmDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\KmDetail.Designer.cs">
+      <DependentUpon>KmDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\OverallBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\OverallBody.Designer.cs">
+      <DependentUpon>OverallBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\OverallDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\OverallDetail.Designer.cs">
+      <DependentUpon>OverallDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\OverallOption.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\OverallOption.Designer.cs">
+      <DependentUpon>OverallOption.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\PutIntroBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\PutIntroBody.Designer.cs">
+      <DependentUpon>PutIntroBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\ReportBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\ReportBody.Designer.cs">
+      <DependentUpon>ReportBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\ReportDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\ReportDetail.Designer.cs">
+      <DependentUpon>ReportDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\ReportList.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\ReportList.Designer.cs">
+      <DependentUpon>ReportList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\SlotBody.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\SlotBody.Designer.cs">
+      <DependentUpon>SlotBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\SlotDetail.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PresentationLayer\PUT\SlotDetail.Designer.cs">
+      <DependentUpon>SlotDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="AppForm.resx">
+      <DependentUpon>AppForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PNR\PnrPasswordDetail.en.resx">
+      <DependentUpon>PnrPasswordDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PNR\PnrPasswordDetail.resx">
+      <DependentUpon>PnrPasswordDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\PutIntroBody.it.resx">
+      <DependentUpon>PutIntroBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\UpgradeBody.en.resx">
+      <DependentUpon>UpgradeBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\UpgradeBody.resx">
+      <DependentUpon>UpgradeBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\DoorUnclosedBody.en.resx">
+      <DependentUpon>DoorUnclosedBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\Footer.resx">
+      <DependentUpon>Footer.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\AbortGetBody.en.resx">
+      <DependentUpon>AbortGetBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\AbortGetBody.resx">
+      <DependentUpon>AbortGetBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\CommitGetBody.en.resx">
+      <DependentUpon>CommitGetBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\CommitGetBody.resx">
+      <DependentUpon>CommitGetBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\SummaryBody.en.resx">
+      <DependentUpon>SummaryBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\SummaryBody.resx">
+      <DependentUpon>SummaryBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\SummaryDetail.en.resx">
+      <DependentUpon>SummaryDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\SummaryDetail.resx">
+      <DependentUpon>SummaryDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\SummaryList.resx">
+      <DependentUpon>SummaryList.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\TooLateBody.en.resx">
+      <DependentUpon>TooLateBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\TooLateBody.resx">
+      <DependentUpon>TooLateBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\TooSoonBody.en.resx">
+      <DependentUpon>TooSoonBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\TooSoonBody.resx">
+      <DependentUpon>TooSoonBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\GettingKeyBody.en.resx">
+      <DependentUpon>GettingKeyBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\GotKeyBody.en.resx">
+      <DependentUpon>GotKeyBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\KeyNotFoundBody.en.resx">
+      <DependentUpon>KeyNotFoundBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\HomeBody.en.resx">
+      <DependentUpon>HomeBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PNR\PnrEnterDetail.en.resx">
+      <DependentUpon>PnrEnterDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PNR\PnrFailedDetail.en.resx">
+      <DependentUpon>PnrFailedDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PNR\PnrFiredDetail.en-AU.resx">
+      <DependentUpon>PnrFiredDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PNR\PnrFiredDetail.en.resx">
+      <DependentUpon>PnrFiredDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PNR\PnrFiredDetail.resx">
+      <DependentUpon>PnrFiredDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\AbortPutBody.en.resx">
+      <DependentUpon>AbortPutBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\AbortPutBody.resx">
+      <DependentUpon>AbortPutBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\CleannessDetail.en.resx">
+      <DependentUpon>CleannessDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\CleannessOption.en.resx">
+      <DependentUpon>CleannessOption.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\FuelDetail.en.resx">
+      <DependentUpon>FuelDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\FuelOption.en.resx">
+      <DependentUpon>FuelOption.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\InvalidKeyBody.en.resx">
+      <DependentUpon>InvalidKeyBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\KmDetail.en.resx">
+      <DependentUpon>KmDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\OverallDetail.en.resx">
+      <DependentUpon>OverallDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\OverallOption.en.resx">
+      <DependentUpon>OverallOption.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\PutinKeyBody.en.resx">
+      <DependentUpon>PutinKeyBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\PutinKeyBody.resx">
+      <DependentUpon>PutinKeyBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\PutIntroBody.en.resx">
+      <DependentUpon>PutIntroBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\PuttingKeyBody.en.resx">
+      <DependentUpon>PuttingKeyBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\PuttingKeyBody.resx">
+      <DependentUpon>PuttingKeyBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\ReportBody.en.resx">
+      <DependentUpon>ReportBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\ReportDetail.en.resx">
+      <DependentUpon>ReportDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\SlotDetail.en.resx">
+      <DependentUpon>SlotDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\WaitingBody.en.resx">
+      <DependentUpon>WaitingBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\WaitingBody.resx">
+      <DependentUpon>WaitingBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\KeyNotFoundBody.resx">
+      <DependentUpon>KeyNotFoundBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\DoorUnclosedBody.resx">
+      <DependentUpon>DoorUnclosedBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\GotKeyBody.resx">
+      <DependentUpon>GotKeyBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\GET\GettingKeyBody.resx">
+      <DependentUpon>GettingKeyBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\Header.resx">
+      <DependentUpon>Header.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\HomeBody.resx">
+      <DependentUpon>HomeBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\Keyboard.resx">
+      <DependentUpon>Keyboard.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PNR\PnrBody.resx">
+      <DependentUpon>PnrBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PNR\PnrEnterDetail.resx">
+      <DependentUpon>PnrEnterDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PNR\PnrFailedDetail.resx">
+      <DependentUpon>PnrFailedDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\CleannessBody.resx">
+      <DependentUpon>CleannessBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\CleannessDetail.resx">
+      <DependentUpon>CleannessDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\CleannessOption.resx">
+      <DependentUpon>CleannessOption.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\FuelBody.resx">
+      <DependentUpon>FuelBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\FuelDetail.resx">
+      <DependentUpon>FuelDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\FuelOption.resx">
+      <DependentUpon>FuelOption.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\InvalidKeyBody.resx">
+      <DependentUpon>InvalidKeyBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\KmBody.resx">
+      <DependentUpon>KmBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\KmDetail.resx">
+      <DependentUpon>KmDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\OverallBody.resx">
+      <DependentUpon>OverallBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\OverallDetail.resx">
+      <DependentUpon>OverallDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\OverallOption.resx">
+      <DependentUpon>OverallOption.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\PutIntroBody.resx">
+      <DependentUpon>PutIntroBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\ReportBody.resx">
+      <DependentUpon>ReportBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\ReportDetail.resx">
+      <DependentUpon>ReportDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\ReportList.resx">
+      <DependentUpon>ReportList.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\SlotBody.resx">
+      <DependentUpon>SlotBody.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PresentationLayer\PUT\SlotDetail.resx">
+      <DependentUpon>SlotDetail.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\Resource.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resource.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\Resource.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resource.resx</DependentUpon>
+    </Compile>
+    <Compile Include="RitchLabel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="RitchLabel.designer.cs">
+      <DependentUpon>RitchLabel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Services\SystemPower.cs" />
+    <Compile Include="Services\Upgrade.cs" />
+    <Compile Include="TrustAllCertificatePolicy.cs" />
+    <Compile Include="Web References\it.ccsitalia\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Xml\FuncKeysType.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ccs.ico" />
+    <Content Include="image\check.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="image\circle-arrow-right.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ccskd.exe.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ccskd.pro">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="ccskd.xml" />
+    <None Include="Web References\it.ccsitalia\DownloadData.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\it.ccsitalia\DownloadInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\it.ccsitalia\kdmaintenance.wsdl" />
+    <None Include="Web References\it.ccsitalia\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="image\Italy.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="image\United-Kingdom.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="shell.exe">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="sounds\keybeep.wav">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="sounds\opendoor.wav">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ccslib\ccslib.csproj">
+      <Project>{E935CF39-5541-4C0D-9AD3-F39DB79D9C34}</Project>
+      <Name>ccslib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\kdlib\kdlib.csproj">
+      <Project>{ED3195B1-1D66-440C-AE93-AEAD25766C84}</Project>
+      <Name>kdlib</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram1.cd" />
+    <None Include="image\BatteryStateNormal.png" />
+    <None Include="image\BatteryStateLow.png" />
+    <None Include="image\BatteryStateCritical.png" />
+    <Content Include="image\imgo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Include="image\power-on.png" />
+    <None Include="image\PowerOff.png" />
+    <None Include="image\PowerOn.png" />
+    <None Include="image\Offline.png" />
+    <None Include="image\Online.png" />
+    <None Include="image\LastUptime.png" />
+    <Content Include="upgrade.bin">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://services.corporatecarsharing.it/ccsservices/kdMaintenance.asmx%3fwsdl">
+      <UrlBehavior>Static</UrlBehavior>
+      <RelPath>Web References\it.ccsitalia\</RelPath>
+      <UpdateFromURL>http://services.corporatecarsharing.it/ccsservices/kdMaintenance.asmx%3fwsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>
+      </CachedAppSettingsObjectName>
+      <CachedSettingsPropName>
+      </CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <!-- <Import Project="$(MSBuildBinPath)\Microsoft.CompactFramework.CSharp.targets" /> -->
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}">
+        <HostingProcess disable="1" />
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PreBuildEvent>$(ProjectDir)slcmd -sharedKey slsk:ccskd:{3C413903-5DB8-4888-9756-1E43F6414DFF} -encrypt $(ProjectDir)ccskd.xml $(ProjectDir)ccskd.pro
+</PreBuildEvent>
+  </PropertyGroup>
+</Project>

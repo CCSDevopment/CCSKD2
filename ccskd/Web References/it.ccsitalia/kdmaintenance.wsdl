@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://ccsitalia.it/ccsService" xmlns:s1="http://ccsitalia.it/ccsService/AbstractTypes" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://ccsitalia.it/ccsService" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://ccsitalia.it/ccsService">
+      <s:element name="UploadLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="stream" type="s:base64Binary" />
+            <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="client" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="idkd" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="majorVersion" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="minorVersion" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UploadLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UploadLogResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PrepareDownload">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="clientName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="appName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="deviceId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="majorVersion" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="minorVersion" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PrepareDownloadResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PrepareDownloadResult" type="tns:DownloadInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DownloadInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FileName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Size" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Md5" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MinorVersion" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MajorVersion" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ReadBinaryData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="appName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="md5" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="position" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="len" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ReadBinaryDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ReadBinaryDataResult" type="tns:DownloadData" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DownloadData">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Size" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Data" type="s:base64Binary" />
+          <s:element minOccurs="1" maxOccurs="1" name="Eof" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FileName" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ServerTime">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="client" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ServerTimeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ServerTimeResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="boolean" type="s:boolean" />
+      <s:element name="DownloadInfo" nillable="true" type="tns:DownloadInfo" />
+      <s:element name="DownloadData" nillable="true" type="tns:DownloadData" />
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+    <s:schema targetNamespace="http://ccsitalia.it/ccsService/AbstractTypes">
+      <s:import namespace="http://schemas.xmlsoap.org/soap/encoding/" />
+      <s:complexType name="StringArray">
+        <s:complexContent mixed="false">
+          <s:restriction base="soapenc:Array">
+            <s:sequence>
+              <s:element minOccurs="0" maxOccurs="unbounded" name="String" type="s:string" />
+            </s:sequence>
+          </s:restriction>
+        </s:complexContent>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="UploadLogSoapIn">
+    <wsdl:part name="parameters" element="tns:UploadLog" />
+  </wsdl:message>
+  <wsdl:message name="UploadLogSoapOut">
+    <wsdl:part name="parameters" element="tns:UploadLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="PrepareDownloadSoapIn">
+    <wsdl:part name="parameters" element="tns:PrepareDownload" />
+  </wsdl:message>
+  <wsdl:message name="PrepareDownloadSoapOut">
+    <wsdl:part name="parameters" element="tns:PrepareDownloadResponse" />
+  </wsdl:message>
+  <wsdl:message name="ReadBinaryDataSoapIn">
+    <wsdl:part name="parameters" element="tns:ReadBinaryData" />
+  </wsdl:message>
+  <wsdl:message name="ReadBinaryDataSoapOut">
+    <wsdl:part name="parameters" element="tns:ReadBinaryDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="ServerTimeSoapIn">
+    <wsdl:part name="parameters" element="tns:ServerTime" />
+  </wsdl:message>
+  <wsdl:message name="ServerTimeSoapOut">
+    <wsdl:part name="parameters" element="tns:ServerTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="UploadLogHttpGetIn">
+    <wsdl:part name="stream" type="s1:StringArray" />
+    <wsdl:part name="fileName" type="s:string" />
+    <wsdl:part name="client" type="s:string" />
+    <wsdl:part name="idkd" type="s:string" />
+    <wsdl:part name="majorVersion" type="s:string" />
+    <wsdl:part name="minorVersion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UploadLogHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="PrepareDownloadHttpGetIn">
+    <wsdl:part name="clientName" type="s:string" />
+    <wsdl:part name="appName" type="s:string" />
+    <wsdl:part name="deviceId" type="s:string" />
+    <wsdl:part name="majorVersion" type="s:string" />
+    <wsdl:part name="minorVersion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="PrepareDownloadHttpGetOut">
+    <wsdl:part name="Body" element="tns:DownloadInfo" />
+  </wsdl:message>
+  <wsdl:message name="ReadBinaryDataHttpGetIn">
+    <wsdl:part name="appName" type="s:string" />
+    <wsdl:part name="fileName" type="s:string" />
+    <wsdl:part name="md5" type="s:string" />
+    <wsdl:part name="position" type="s:string" />
+    <wsdl:part name="len" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ReadBinaryDataHttpGetOut">
+    <wsdl:part name="Body" element="tns:DownloadData" />
+  </wsdl:message>
+  <wsdl:message name="ServerTimeHttpGetIn">
+    <wsdl:part name="client" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ServerTimeHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="UploadLogHttpPostIn">
+    <wsdl:part name="stream" type="s1:StringArray" />
+    <wsdl:part name="fileName" type="s:string" />
+    <wsdl:part name="client" type="s:string" />
+    <wsdl:part name="idkd" type="s:string" />
+    <wsdl:part name="majorVersion" type="s:string" />
+    <wsdl:part name="minorVersion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UploadLogHttpPostOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="PrepareDownloadHttpPostIn">
+    <wsdl:part name="clientName" type="s:string" />
+    <wsdl:part name="appName" type="s:string" />
+    <wsdl:part name="deviceId" type="s:string" />
+    <wsdl:part name="majorVersion" type="s:string" />
+    <wsdl:part name="minorVersion" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="PrepareDownloadHttpPostOut">
+    <wsdl:part name="Body" element="tns:DownloadInfo" />
+  </wsdl:message>
+  <wsdl:message name="ReadBinaryDataHttpPostIn">
+    <wsdl:part name="appName" type="s:string" />
+    <wsdl:part name="fileName" type="s:string" />
+    <wsdl:part name="md5" type="s:string" />
+    <wsdl:part name="position" type="s:string" />
+    <wsdl:part name="len" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ReadBinaryDataHttpPostOut">
+    <wsdl:part name="Body" element="tns:DownloadData" />
+  </wsdl:message>
+  <wsdl:message name="ServerTimeHttpPostIn">
+    <wsdl:part name="client" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ServerTimeHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="kdMaintenanceSoap">
+    <wsdl:operation name="UploadLog">
+      <wsdl:input message="tns:UploadLogSoapIn" />
+      <wsdl:output message="tns:UploadLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PrepareDownload">
+      <wsdl:input message="tns:PrepareDownloadSoapIn" />
+      <wsdl:output message="tns:PrepareDownloadSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ReadBinaryData">
+      <wsdl:input message="tns:ReadBinaryDataSoapIn" />
+      <wsdl:output message="tns:ReadBinaryDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ServerTime">
+      <wsdl:input message="tns:ServerTimeSoapIn" />
+      <wsdl:output message="tns:ServerTimeSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="kdMaintenanceHttpGet">
+    <wsdl:operation name="UploadLog">
+      <wsdl:input message="tns:UploadLogHttpGetIn" />
+      <wsdl:output message="tns:UploadLogHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PrepareDownload">
+      <wsdl:input message="tns:PrepareDownloadHttpGetIn" />
+      <wsdl:output message="tns:PrepareDownloadHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ReadBinaryData">
+      <wsdl:input message="tns:ReadBinaryDataHttpGetIn" />
+      <wsdl:output message="tns:ReadBinaryDataHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ServerTime">
+      <wsdl:input message="tns:ServerTimeHttpGetIn" />
+      <wsdl:output message="tns:ServerTimeHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="kdMaintenanceHttpPost">
+    <wsdl:operation name="UploadLog">
+      <wsdl:input message="tns:UploadLogHttpPostIn" />
+      <wsdl:output message="tns:UploadLogHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PrepareDownload">
+      <wsdl:input message="tns:PrepareDownloadHttpPostIn" />
+      <wsdl:output message="tns:PrepareDownloadHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ReadBinaryData">
+      <wsdl:input message="tns:ReadBinaryDataHttpPostIn" />
+      <wsdl:output message="tns:ReadBinaryDataHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ServerTime">
+      <wsdl:input message="tns:ServerTimeHttpPostIn" />
+      <wsdl:output message="tns:ServerTimeHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="kdMaintenanceSoap" type="tns:kdMaintenanceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="UploadLog">
+      <soap:operation soapAction="http://ccsitalia.it/ccsService/UploadLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PrepareDownload">
+      <soap:operation soapAction="http://ccsitalia.it/ccsService/PrepareDownload" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReadBinaryData">
+      <soap:operation soapAction="http://ccsitalia.it/ccsService/ReadBinaryData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServerTime">
+      <soap:operation soapAction="http://ccsitalia.it/ccsService/ServerTime" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="kdMaintenanceSoap12" type="tns:kdMaintenanceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="UploadLog">
+      <soap12:operation soapAction="http://ccsitalia.it/ccsService/UploadLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PrepareDownload">
+      <soap12:operation soapAction="http://ccsitalia.it/ccsService/PrepareDownload" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReadBinaryData">
+      <soap12:operation soapAction="http://ccsitalia.it/ccsService/ReadBinaryData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServerTime">
+      <soap12:operation soapAction="http://ccsitalia.it/ccsService/ServerTime" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="kdMaintenanceHttpGet" type="tns:kdMaintenanceHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="UploadLog">
+      <http:operation location="/UploadLog" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PrepareDownload">
+      <http:operation location="/PrepareDownload" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReadBinaryData">
+      <http:operation location="/ReadBinaryData" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServerTime">
+      <http:operation location="/ServerTime" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="kdMaintenanceHttpPost" type="tns:kdMaintenanceHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="UploadLog">
+      <http:operation location="/UploadLog" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PrepareDownload">
+      <http:operation location="/PrepareDownload" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReadBinaryData">
+      <http:operation location="/ReadBinaryData" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ServerTime">
+      <http:operation location="/ServerTime" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="kdMaintenance">
+    <wsdl:port name="kdMaintenanceSoap" binding="tns:kdMaintenanceSoap">
+      <soap:address location="http://services.corporatecarsharing.it/ccsservices/kdMaintenance.asmx" />
+    </wsdl:port>
+    <wsdl:port name="kdMaintenanceSoap12" binding="tns:kdMaintenanceSoap12">
+      <soap12:address location="http://services.corporatecarsharing.it/ccsservices/kdMaintenance.asmx" />
+    </wsdl:port>
+    <wsdl:port name="kdMaintenanceHttpGet" binding="tns:kdMaintenanceHttpGet">
+      <http:address location="http://services.corporatecarsharing.it/ccsservices/kdMaintenance.asmx" />
+    </wsdl:port>
+    <wsdl:port name="kdMaintenanceHttpPost" binding="tns:kdMaintenanceHttpPost">
+      <http:address location="http://services.corporatecarsharing.it/ccsservices/kdMaintenance.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

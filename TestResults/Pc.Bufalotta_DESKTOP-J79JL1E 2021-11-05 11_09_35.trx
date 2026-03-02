@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<TestRun id="8b13f64c-1d5e-471f-ab85-8786b38ee68a" name="Pc.Bufalotta@DESKTOP-J79JL1E 2021-11-05 11:09:35" runUser="DESKTOP-J79JL1E\Pc.Bufalotta" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2006">
+  <TestRunConfiguration name="Local Test Run" id="7f8e8870-fcad-4f79-aed1-052af30ab3a3">
+    <Description>This is a default test run configuration for a local test run.</Description>
+    <Deployment runDeploymentRoot="C:\Project\ccskd-2.1.1\TestResults\Pc.Bufalotta_DESKTOP-J79JL1E 2021-11-05 11_09_35">
+      <DeploymentItem filename="C:\Project\ccskd-2.1.1\ccslib\bin\Debug\ccslib.dll" />
+    </Deployment>
+    <TestTypeSpecific />
+  </TestRunConfiguration>
+  <ResultSummary outcome="Failed">
+    <Counters total="2" executed="2" passed="1" error="0" failed="1" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+  <Times creation="2021-11-05T11:09:35.4295374+01:00" queuing="2021-11-05T11:09:38.9679442+01:00" start="2021-11-05T11:09:39.2879900+01:00" finish="2021-11-05T11:09:40.2023334+01:00" />
+  <TestDefinitions>
+    <UnitTest name="TestServerTime" storage="c:\project\ccskd-2.1.1\test\bin\debug\test.dll" id="fcbe6ef6-26e6-be98-ee84-f1b92aa47fac">
+      <Css projectStructure="" iteration="" />
+      <Owners>
+        <Owner name="" />
+      </Owners>
+      <Execution id="97c109e3-c8c1-47d5-ba81-fd6b0e157014" />
+      <TestMethod codeBase="C:\Project\ccskd-2.1.1\Test\bin\Debug\Test.dll" adapterTypeName="Microsoft.VisualStudio.TestTools.TestTypes.Unit.UnitTestAdapter, Microsoft.VisualStudio.QualityTools.Tips.UnitTest.Adapter, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" className="Test.ccslibTest, Test" name="TestServerTime" />
+    </UnitTest>
+    <UnitTest name="TestPing" storage="c:\project\ccskd-2.1.1\test\bin\debug\test.dll" id="11df65cf-902f-72fe-690d-a5ce9402cd41">
+      <Css projectStructure="" iteration="" />
+      <Owners>
+        <Owner name="" />
+      </Owners>
+      <Execution id="8f5adb11-a15c-45ae-baac-82a5d8d59f33" />
+      <TestMethod codeBase="C:\Project\ccskd-2.1.1\Test\bin\Debug\Test.dll" adapterTypeName="Microsoft.VisualStudio.TestTools.TestTypes.Unit.UnitTestAdapter, Microsoft.VisualStudio.QualityTools.Tips.UnitTest.Adapter, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" className="Test.ccslibTest, Test" name="TestPing" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <TestEntries>
+    <TestEntry testId="fcbe6ef6-26e6-be98-ee84-f1b92aa47fac" executionId="97c109e3-c8c1-47d5-ba81-fd6b0e157014" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11df65cf-902f-72fe-690d-a5ce9402cd41" executionId="8f5adb11-a15c-45ae-baac-82a5d8d59f33" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <Results>
+    <UnitTestResult executionId="97c109e3-c8c1-47d5-ba81-fd6b0e157014" testId="fcbe6ef6-26e6-be98-ee84-f1b92aa47fac" testName="TestServerTime" computerName="DESKTOP-J79JL1E" duration="00:00:00.2552167" startTime="2021-11-05T11:09:39.3626950+01:00" endTime="2021-11-05T11:09:40.0595241+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d">
+      <Output>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="8f5adb11-a15c-45ae-baac-82a5d8d59f33" testId="11df65cf-902f-72fe-690d-a5ce9402cd41" testName="TestPing" computerName="DESKTOP-J79JL1E" duration="00:00:00.0518870" startTime="2021-11-05T11:09:40.0804925+01:00" endTime="2021-11-05T11:09:40.1363730+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d">
+      <Output>
+        <ErrorInfo>
+          <Message>Test method Test.ccslibTest.TestPing threw exception:  System.Net.WebException: Impossibile risolvere il nome remoto.: 'rai-test.corporatecarsharing.biz'.</Message>
+          <StackTrace>    in System.Net.HttpWebRequest.GetResponse()
+   in tmsitalia.ccs.webcall.WsService.Ping(String url, String auth) in C:\Project\ccskd-2.1.1\ccslib\service\WsService.cs:riga 279
+   in tmsitalia.ccs.webcall.CCSInterface.Ping() in C:\Project\ccskd-2.1.1\ccslib\CCSInterface.cs:riga 155
+   in Test.ccslibTest.TestPing() in C:\Project\ccskd-2.1.1\Test\ccslibTest.cs:riga 95
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+</TestRun>
